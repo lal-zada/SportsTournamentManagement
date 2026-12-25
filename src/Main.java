@@ -1,4 +1,5 @@
 import models.Player;
+import models.Coach;
 
 public class Main {
 
@@ -9,10 +10,17 @@ public class Main {
                 "Forward", 10
         );
 
-        System.out.println("Name: " + player.getName());
-        System.out.println("Age: " + player.getAge());
-        System.out.println("Position: " + player.getPosition());
-        System.out.println("Jersey Number: " + player.getJerseyNumber());
-        System.out.println("Role: " + player.getRole());
+        Coach coach = new Coach(
+                "Ahmed", 40, "03009876543",
+                "Football", 12
+        );
+
+        System.out.println("PLAYER");
+        System.out.println(player.getName());
+        System.out.println(player.getRole());
+
+        System.out.println("\nCOACH");
+        System.out.println(coach.getName());
+        System.out.println(coach.getRole());
     }
 }
