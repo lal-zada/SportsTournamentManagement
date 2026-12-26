@@ -1,26 +1,31 @@
-import models.Player;
-import models.Coach;
+import models.Tournament;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        Player player = new Player(
-                "Ali", 22, "03001234567",
-                "Forward", 10
+        Tournament tournament = new Tournament(
+                "Lahore Sports Cup",
+                "Football",
+                "2027-01-15",
+                "Upcoming"
         );
 
-        Coach coach = new Coach(
-                "Ahmed", 40, "03009876543",
-                "Football", 12
-        );
+        System.out.println("Tournament: " +
+                tournament.getTournamentName());
 
-        System.out.println("PLAYER");
-        System.out.println(player.getName());
-        System.out.println(player.getRole());
+        System.out.println("Sport: " +
+                tournament.getSport());
 
-        System.out.println("\nCOACH");
-        System.out.println(coach.getName());
-        System.out.println(coach.getRole());
+        System.out.println("Start Date: " +
+                tournament.getStartDate());
+
+        System.out.println("Status: " +
+                tournament.getStatus());
+
+        tournament.setStatus("Ongoing");
+
+        System.out.println("Updated Status: " +
+                tournament.getStatus());
     }
 }
