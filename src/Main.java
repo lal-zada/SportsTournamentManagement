@@ -1,31 +1,44 @@
-import models.Tournament;
+import models.Player;
+import models.Team;
+import models.Match;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        Tournament tournament = new Tournament(
-                "Lahore Sports Cup",
-                "Football",
-                "2027-01-15",
-                "Upcoming"
+        Player p1 = new Player(
+                "Ali", 22, "03001234567",
+                "Forward", 10
         );
 
-        System.out.println("Tournament: " +
-                tournament.getTournamentName());
+        Player p2 = new Player(
+                "Ahmed", 21, "03001234568",
+                "Defender", 5
+        );
 
-        System.out.println("Sport: " +
-                tournament.getSport());
+        Team team1 = new Team("Lahore Lions", "Football");
+        Team team2 = new Team("Karachi Kings", "Football");
 
-        System.out.println("Start Date: " +
-                tournament.getStartDate());
+        team1.addPlayer(p1);
+        team2.addPlayer(p2);
 
-        System.out.println("Status: " +
-                tournament.getStatus());
+        Match match = new Match(
+                team1, team2, "2027-01-20"
+        );
 
-        tournament.setStatus("Ongoing");
+        System.out.println("Match: "
+                + match.getTeam1().getTeamName()
+                + " vs "
+                + match.getTeam2().getTeamName());
 
-        System.out.println("Updated Status: " +
-                tournament.getStatus());
+        System.out.println("Date: " + match.getMatchDate());
+        System.out.println("Status: " + match.getStatus());
+
+        match.setResult(3, 1);
+
+        System.out.println("\nMatch Result:");
+        System.out.println("Lahore Lions: " + match.getTeam1Score());
+        System.out.println("Karachi Kings: " + match.getTeam2Score());
+        System.out.println("Status: " + match.getStatus());
     }
 }
