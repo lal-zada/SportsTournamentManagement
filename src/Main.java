@@ -1,44 +1,43 @@
-import models.Player;
-import models.Team;
-import models.Match;
+import models.*;
 
 public class Main {
-
     public static void main(String[] args) {
 
-        Player p1 = new Player(
-                "Ali", 22, "03001234567",
-                "Forward", 10
+        Player p1 = new Player("Ali", 22, "03001234567",
+                "Forward", 10);
+
+        Player p2 = new Player("Ahmed", 23, "03007654321",
+                "Goalkeeper", 1);
+
+        Team team = new Team("Lahore Lions", "Football");
+
+        team.addPlayer(p1);
+        team.addPlayer(p2);
+
+        Tournament tournament = new Tournament(
+                "National Football Cup",
+                "Football",
+                "2027-02-10",
+                "Upcoming"
         );
 
-        Player p2 = new Player(
-                "Ahmed", 21, "03001234568",
-                "Defender", 5
-        );
+        TournamentRegistration registration =
+                new TournamentRegistration(
+                        team,
+                        tournament,
+                        "2027-01-20"
+                );
 
-        Team team1 = new Team("Lahore Lions", "Football");
-        Team team2 = new Team("Karachi Kings", "Football");
+        System.out.println("Team: " +
+                registration.getTeam().getTeamName());
 
-        team1.addPlayer(p1);
-        team2.addPlayer(p2);
+        System.out.println("Tournament: " +
+                registration.getTournament().getTournamentName());
 
-        Match match = new Match(
-                team1, team2, "2027-01-20"
-        );
+        System.out.println("Registration Date: " +
+                registration.getRegistrationDate());
 
-        System.out.println("Match: "
-                + match.getTeam1().getTeamName()
-                + " vs "
-                + match.getTeam2().getTeamName());
-
-        System.out.println("Date: " + match.getMatchDate());
-        System.out.println("Status: " + match.getStatus());
-
-        match.setResult(3, 1);
-
-        System.out.println("\nMatch Result:");
-        System.out.println("Lahore Lions: " + match.getTeam1Score());
-        System.out.println("Karachi Kings: " + match.getTeam2Score());
-        System.out.println("Status: " + match.getStatus());
+        System.out.println("Status: " +
+                registration.getStatus());
     }
 }
