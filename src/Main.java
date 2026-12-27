@@ -1,33 +1,33 @@
-import models.*;
+import models.Tournament;
+import services.TournamentService;
 
 public class Main {
     public static void main(String[] args) {
 
-        Team team = new Team("Lahore Lions", "Football");
+        TournamentService service = new TournamentService();
 
-        Standing standing = new Standing(team);
+        Tournament t1 = new Tournament(
+                "National Football Cup",
+                "Football",
+                "2027-02-10",
+                "Upcoming"
+        );
 
-        standing.recordWin();
-        standing.recordWin();
-        standing.recordDraw();
-        standing.recordLoss();
+        Tournament t2 = new Tournament(
+                "National Cricket Cup",
+                "Cricket",
+                "2027-03-15",
+                "Upcoming"
+        );
 
-        System.out.println("Team: " +
-                standing.getTeam().getTeamName());
+        service.addTournament(t1);
+        service.addTournament(t2);
 
-        System.out.println("Matches Played: " +
-                standing.getPlayed());
+        System.out.println("Total Tournaments: " +
+                service.getTotalTournaments());
 
-        System.out.println("Wins: " +
-                standing.getWins());
-
-        System.out.println("Draws: " +
-                standing.getDraws());
-
-        System.out.println("Losses: " +
-                standing.getLosses());
-
-        System.out.println("Total Points: " +
-                standing.getPoints());
+        for (Tournament tournament : service.getAllTournaments()) {
+            System.out.println(tournament.getTournamentName());
+        }
     }
 }
