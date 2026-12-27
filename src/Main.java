@@ -3,41 +3,31 @@ import models.*;
 public class Main {
     public static void main(String[] args) {
 
-        Player p1 = new Player("Ali", 22, "03001234567",
-                "Forward", 10);
-
-        Player p2 = new Player("Ahmed", 23, "03007654321",
-                "Goalkeeper", 1);
-
         Team team = new Team("Lahore Lions", "Football");
 
-        team.addPlayer(p1);
-        team.addPlayer(p2);
+        Standing standing = new Standing(team);
 
-        Tournament tournament = new Tournament(
-                "National Football Cup",
-                "Football",
-                "2027-02-10",
-                "Upcoming"
-        );
-
-        TournamentRegistration registration =
-                new TournamentRegistration(
-                        team,
-                        tournament,
-                        "2027-01-20"
-                );
+        standing.recordWin();
+        standing.recordWin();
+        standing.recordDraw();
+        standing.recordLoss();
 
         System.out.println("Team: " +
-                registration.getTeam().getTeamName());
+                standing.getTeam().getTeamName());
 
-        System.out.println("Tournament: " +
-                registration.getTournament().getTournamentName());
+        System.out.println("Matches Played: " +
+                standing.getPlayed());
 
-        System.out.println("Registration Date: " +
-                registration.getRegistrationDate());
+        System.out.println("Wins: " +
+                standing.getWins());
 
-        System.out.println("Status: " +
-                registration.getStatus());
+        System.out.println("Draws: " +
+                standing.getDraws());
+
+        System.out.println("Losses: " +
+                standing.getLosses());
+
+        System.out.println("Total Points: " +
+                standing.getPoints());
     }
 }
