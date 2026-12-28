@@ -1,25 +1,33 @@
-import models.Team;
-import services.TeamService;
+import models.Player;
+import services.PlayerService;
 
 public class Main {
     public static void main(String[] args) {
 
-        TeamService service = new TeamService();
+        PlayerService service = new PlayerService();
 
-        Team t1 = new Team("Lahore Lions", "Football");
-        Team t2 = new Team("Karachi Kings", "Cricket");
-        Team t3 = new Team("Peshawar Panthers", "Football");
+        Player p1 = new Player(
+                "Ali", 22, "03001234567", "Forward", 10);
 
-        service.addTeam(t1);
-        service.addTeam(t2);
-        service.addTeam(t3);
+        Player p2 = new Player(
+                "Ahmed", 23, "03007654321", "Goalkeeper", 1);
 
-        System.out.println("Total Teams: " +
-                service.getTotalTeams());
+        Player p3 = new Player(
+                "Usman", 21, "03001112222", "Defender", 5);
 
-        for (Team team : service.getAllTeams()) {
-            System.out.println(team.getTeamName()
-                    + " - " + team.getSport());
+        service.addPlayer(p1);
+        service.addPlayer(p2);
+        service.addPlayer(p3);
+
+        System.out.println("Total Players: " +
+                service.getTotalPlayers());
+
+        for (Player player : service.getAllPlayers()) {
+            System.out.println(
+                    player.getName() + " - " +
+                            player.getPosition() + " - Jersey: " +
+                            player.getJerseyNumber()
+            );
         }
     }
 }
