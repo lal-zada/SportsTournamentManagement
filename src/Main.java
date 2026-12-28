@@ -1,32 +1,36 @@
-import models.Player;
-import services.PlayerService;
+import models.*;
+import services.MatchService;
 
 public class Main {
     public static void main(String[] args) {
 
-        PlayerService service = new PlayerService();
+        MatchService service = new MatchService();
 
-        Player p1 = new Player(
-                "Ali", 22, "03001234567", "Forward", 10);
+        Team team1 = new Team("Lahore Lions", "Football");
+        Team team2 = new Team("Karachi Kings", "Football");
+        Team team3 = new Team("Peshawar Panthers", "Football");
 
-        Player p2 = new Player(
-                "Ahmed", 23, "03007654321", "Goalkeeper", 1);
+        Match match1 = new Match(
+                team1, team2, "2027-02-10");
 
-        Player p3 = new Player(
-                "Usman", 21, "03001112222", "Defender", 5);
+        Match match2 = new Match(
+                team2, team3, "2027-02-12");
 
-        service.addPlayer(p1);
-        service.addPlayer(p2);
-        service.addPlayer(p3);
+        service.addMatch(match1);
+        service.addMatch(match2);
 
-        System.out.println("Total Players: " +
-                service.getTotalPlayers());
+        System.out.println("Total Matches: " +
+                service.getTotalMatches());
 
-        for (Player player : service.getAllPlayers()) {
+        for (Match match : service.getAllMatches()) {
             System.out.println(
-                    player.getName() + " - " +
-                            player.getPosition() + " - Jersey: " +
-                            player.getJerseyNumber()
+                    match.getTeam1().getTeamName() +
+                            " vs " +
+                            match.getTeam2().getTeamName() +
+                            " | Date: " +
+                            match.getMatchDate() +
+                            " | Status: " +
+                            match.getStatus()
             );
         }
     }
