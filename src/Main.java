@@ -1,36 +1,41 @@
 import models.*;
-import services.MatchService;
+import services.StandingService;
 
 public class Main {
     public static void main(String[] args) {
 
-        MatchService service = new MatchService();
+        StandingService service = new StandingService();
 
         Team team1 = new Team("Lahore Lions", "Football");
         Team team2 = new Team("Karachi Kings", "Football");
         Team team3 = new Team("Peshawar Panthers", "Football");
 
-        Match match1 = new Match(
-                team1, team2, "2027-02-10");
+        Standing s1 = new Standing(team1);
+        Standing s2 = new Standing(team2);
+        Standing s3 = new Standing(team3);
 
-        Match match2 = new Match(
-                team2, team3, "2027-02-12");
+        s1.recordWin();
+        s1.recordWin();
+        s1.recordDraw();
 
-        service.addMatch(match1);
-        service.addMatch(match2);
+        s2.recordWin();
+        s2.recordLoss();
 
-        System.out.println("Total Matches: " +
-                service.getTotalMatches());
+        s3.recordDraw();
+        s3.recordLoss();
 
-        for (Match match : service.getAllMatches()) {
+        service.addStanding(s1);
+        service.addStanding(s2);
+        service.addStanding(s3);
+
+        System.out.println("Total Teams: " +
+                service.getTotalTeams());
+
+        for (Standing s : service.getAllStandings()) {
             System.out.println(
-                    match.getTeam1().getTeamName() +
-                            " vs " +
-                            match.getTeam2().getTeamName() +
-                            " | Date: " +
-                            match.getMatchDate() +
-                            " | Status: " +
-                            match.getStatus()
+                    s.getTeam().getTeamName() +
+                            " | Played: " + s.getPlayed() +
+                            " | Points: " + s.getPoints()
             );
         }
     }
