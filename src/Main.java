@@ -1,33 +1,25 @@
-import models.Tournament;
-import services.TournamentService;
+import models.Team;
+import services.TeamService;
 
 public class Main {
     public static void main(String[] args) {
 
-        TournamentService service = new TournamentService();
+        TeamService service = new TeamService();
 
-        Tournament t1 = new Tournament(
-                "National Football Cup",
-                "Football",
-                "2027-02-10",
-                "Upcoming"
-        );
+        Team t1 = new Team("Lahore Lions", "Football");
+        Team t2 = new Team("Karachi Kings", "Cricket");
+        Team t3 = new Team("Peshawar Panthers", "Football");
 
-        Tournament t2 = new Tournament(
-                "National Cricket Cup",
-                "Cricket",
-                "2027-03-15",
-                "Upcoming"
-        );
+        service.addTeam(t1);
+        service.addTeam(t2);
+        service.addTeam(t3);
 
-        service.addTournament(t1);
-        service.addTournament(t2);
+        System.out.println("Total Teams: " +
+                service.getTotalTeams());
 
-        System.out.println("Total Tournaments: " +
-                service.getTotalTournaments());
-
-        for (Tournament tournament : service.getAllTournaments()) {
-            System.out.println(tournament.getTournamentName());
+        for (Team team : service.getAllTeams()) {
+            System.out.println(team.getTeamName()
+                    + " - " + team.getSport());
         }
     }
 }
