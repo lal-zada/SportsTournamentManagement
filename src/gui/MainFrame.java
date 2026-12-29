@@ -12,6 +12,12 @@ public class MainFrame extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
+        CardLayout cardLayout = new CardLayout();
+
+        JPanel mainPanel = new JPanel(cardLayout);
+
+        JPanel dashboardPanel = new JPanel(new BorderLayout());
+
         JLabel heading = new JLabel(
                 "Sports Tournament Management System",
                 SwingConstants.CENTER
@@ -34,8 +40,21 @@ public class MainFrame extends JFrame {
         menuPanel.add(matchButton);
         menuPanel.add(standingButton);
 
-        add(heading, BorderLayout.NORTH);
-        add(menuPanel, BorderLayout.CENTER);
+        dashboardPanel.add(heading, BorderLayout.NORTH);
+        dashboardPanel.add(menuPanel, BorderLayout.CENTER);
+
+        TeamPanel teamPanel = new TeamPanel(() ->
+                cardLayout.show(mainPanel, "Dashboard")
+        );
+
+        mainPanel.add(dashboardPanel, "Dashboard");
+        mainPanel.add(teamPanel, "Teams");
+
+        teamButton.addActionListener(e ->
+                cardLayout.show(mainPanel, "Teams")
+        );
+
+        add(mainPanel);
 
         setVisible(true);
     }
