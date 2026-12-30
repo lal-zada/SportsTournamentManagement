@@ -1,3 +1,4 @@
+
 package services;
 
 import models.Player;
@@ -23,5 +24,18 @@ public class PlayerService {
 
     public int getTotalPlayers() {
         return players.size();
+    }
+
+    public boolean removePlayer(String playerName) {
+
+        for (Player player : players) {
+
+            if (player.getName().equalsIgnoreCase(playerName)) {
+                players.remove(player);
+                return true;
+            }
+        }
+
+        return false;
     }
 }

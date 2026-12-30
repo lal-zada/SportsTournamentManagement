@@ -4,6 +4,7 @@ package gui;
 import javax.swing.*;
 import java.awt.*;
 import models.Team;
+import models.Player;
 import services.TeamService;
 
 public class TeamPanel extends JPanel {
@@ -51,16 +52,12 @@ public class TeamPanel extends JPanel {
             String teamName = JOptionPane.showInputDialog(
                     this, "Enter Team Name:");
 
-            if (teamName == null || teamName.trim().isEmpty()) {
-                return;
-            }
+            if (teamName == null || teamName.trim().isEmpty()) return;
 
             String sport = JOptionPane.showInputDialog(
                     this, "Enter Sport:");
 
-            if (sport == null || sport.trim().isEmpty()) {
-                return;
-            }
+            if (sport == null || sport.trim().isEmpty()) return;
 
             Team team = new Team(
                     teamName.trim(),
@@ -70,19 +67,16 @@ public class TeamPanel extends JPanel {
             teamService.addTeam(team);
 
             JOptionPane.showMessageDialog(
-                    this, "Team Added Successfully!"
-            );
+                    this, "Team Added Successfully!");
         });
 
-        // View Teams
+        // View Teams and Assigned Players
         viewButton.addActionListener(e -> {
 
             if (teamService.getAllTeams().isEmpty()) {
 
                 JOptionPane.showMessageDialog(
-                        this,
-                        "No teams have been registered yet."
-                );
+                        this, "No teams have been registered yet.");
 
                 return;
             }
@@ -95,13 +89,40 @@ public class TeamPanel extends JPanel {
                         .append(team.getTeamName())
                         .append("\nSport: ")
                         .append(team.getSport())
-                        .append("\n\n");
+                        .append("\nTotal Players: ")
+                        .append(team.getTotalPlayers())
+                        .append("\nPlayers:\n");
+
+                if (team.getPlayers().isEmpty()) {
+
+                    teamList.append("No players assigned yet.\n");
+
+                } else {
+
+                    for (Player player : team.getPlayers()) {
+
+                        teamList.append("- ")
+                                .append(player.getName())
+                                .append(" (")
+                                .append(player.getPosition())
+                                .append(")\n");
+                    }
+                }
+
+                teamList.append("\n----------------------\n\n");
             }
+
+            JTextArea textArea = new JTextArea(
+                    teamList.toString(), 20, 40);
+
+            textArea.setEditable(false);
+
+            JScrollPane scrollPane = new JScrollPane(textArea);
 
             JOptionPane.showMessageDialog(
                     this,
-                    teamList.toString(),
-                    "Registered Teams",
+                    scrollPane,
+                    "Teams and Their Players",
                     JOptionPane.INFORMATION_MESSAGE
             );
         });
@@ -112,25 +133,19 @@ public class TeamPanel extends JPanel {
             String teamName = JOptionPane.showInputDialog(
                     this, "Enter Team Name to Remove:");
 
-            if (teamName == null || teamName.trim().isEmpty()) {
-                return;
-            }
+            if (teamName == null || teamName.trim().isEmpty()) return;
 
-            boolean removed = teamService.removeTeam(
-                    teamName.trim()
-            );
+            boolean removed = teamService.removeTeam(teamName.trim());
 
             if (removed) {
 
                 JOptionPane.showMessageDialog(
-                        this, "Team Removed Successfully!"
-                );
+                        this, "Team Removed Successfully!");
 
             } else {
 
                 JOptionPane.showMessageDialog(
-                        this, "Team Not Found!"
-                );
+                        this, "Team Not Found!");
             }
         });
     }

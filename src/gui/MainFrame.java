@@ -1,9 +1,10 @@
+
 package gui;
 
-import models.Team;
-import services.TeamService;
 import javax.swing.*;
 import java.awt.*;
+import services.TeamService;
+import services.PlayerService;
 
 public class MainFrame extends JFrame {
 
@@ -15,7 +16,6 @@ public class MainFrame extends JFrame {
         setLocationRelativeTo(null);
 
         CardLayout cardLayout = new CardLayout();
-
         JPanel mainPanel = new JPanel(cardLayout);
 
         JPanel dashboardPanel = new JPanel(new BorderLayout());
@@ -46,17 +46,29 @@ public class MainFrame extends JFrame {
         dashboardPanel.add(menuPanel, BorderLayout.CENTER);
 
         TeamService teamService = new TeamService();
+        PlayerService playerService = new PlayerService();
 
         TeamPanel teamPanel = new TeamPanel(
                 teamService,
                 () -> cardLayout.show(mainPanel, "Dashboard")
         );
 
+        PlayerPanel playerPanel = new PlayerPanel(
+                playerService,
+                teamService,
+                () -> cardLayout.show(mainPanel, "Dashboard")
+        );
+
         mainPanel.add(dashboardPanel, "Dashboard");
         mainPanel.add(teamPanel, "Teams");
+        mainPanel.add(playerPanel, "Players");
 
         teamButton.addActionListener(e ->
                 cardLayout.show(mainPanel, "Teams")
+        );
+
+        playerButton.addActionListener(e ->
+                cardLayout.show(mainPanel, "Players")
         );
 
         add(mainPanel);
