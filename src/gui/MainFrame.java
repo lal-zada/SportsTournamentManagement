@@ -1,5 +1,7 @@
 package gui;
 
+import models.Team;
+import services.TeamService;
 import javax.swing.*;
 import java.awt.*;
 
@@ -43,8 +45,11 @@ public class MainFrame extends JFrame {
         dashboardPanel.add(heading, BorderLayout.NORTH);
         dashboardPanel.add(menuPanel, BorderLayout.CENTER);
 
-        TeamPanel teamPanel = new TeamPanel(() ->
-                cardLayout.show(mainPanel, "Dashboard")
+        TeamService teamService = new TeamService();
+
+        TeamPanel teamPanel = new TeamPanel(
+                teamService,
+                () -> cardLayout.show(mainPanel, "Dashboard")
         );
 
         mainPanel.add(dashboardPanel, "Dashboard");

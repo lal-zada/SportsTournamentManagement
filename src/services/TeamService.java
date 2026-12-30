@@ -24,4 +24,17 @@ public class TeamService {
     public int getTotalTeams() {
         return teams.size();
     }
+
+    public boolean removeTeam(String teamName) {
+
+        for (Team team : teams) {
+
+            if (team.getTeamName().equalsIgnoreCase(teamName)) {
+                teams.remove(team);
+                return true;
+            }
+        }
+
+        return false;
+    }
 }
