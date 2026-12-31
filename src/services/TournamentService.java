@@ -1,3 +1,4 @@
+
 package services;
 
 import models.Tournament;
@@ -23,5 +24,36 @@ public class TournamentService {
 
     public int getTotalTournaments() {
         return tournaments.size();
+    }
+
+    public boolean removeTournament(String tournamentName) {
+
+        for (Tournament tournament : tournaments) {
+
+            if (tournament.getTournamentName()
+                    .equalsIgnoreCase(tournamentName)) {
+
+                tournaments.remove(tournament);
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public boolean updateTournamentStatus(
+            String tournamentName, String newStatus) {
+
+        for (Tournament tournament : tournaments) {
+
+            if (tournament.getTournamentName()
+                    .equalsIgnoreCase(tournamentName)) {
+
+                tournament.setStatus(newStatus);
+                return true;
+            }
+        }
+
+        return false;
     }
 }
