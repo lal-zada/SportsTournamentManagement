@@ -3,9 +3,11 @@ package gui;
 
 import javax.swing.*;
 import java.awt.*;
+
 import services.TeamService;
 import services.PlayerService;
 import services.TournamentService;
+import services.MatchService;
 
 public class MainFrame extends JFrame {
 
@@ -49,6 +51,7 @@ public class MainFrame extends JFrame {
         TeamService teamService = new TeamService();
         PlayerService playerService = new PlayerService();
         TournamentService tournamentService = new TournamentService();
+        MatchService matchService = new MatchService();
 
         TeamPanel teamPanel = new TeamPanel(
                 teamService,
@@ -66,10 +69,17 @@ public class MainFrame extends JFrame {
                 () -> cardLayout.show(mainPanel, "Dashboard")
         );
 
+        MatchPanel matchPanel = new MatchPanel(
+                matchService,
+                teamService,
+                () -> cardLayout.show(mainPanel, "Dashboard")
+        );
+
         mainPanel.add(dashboardPanel, "Dashboard");
         mainPanel.add(teamPanel, "Teams");
         mainPanel.add(playerPanel, "Players");
         mainPanel.add(tournamentPanel, "Tournaments");
+        mainPanel.add(matchPanel, "Matches");
 
         teamButton.addActionListener(e ->
                 cardLayout.show(mainPanel, "Teams")
@@ -81,6 +91,10 @@ public class MainFrame extends JFrame {
 
         tournamentButton.addActionListener(e ->
                 cardLayout.show(mainPanel, "Tournaments")
+        );
+
+        matchButton.addActionListener(e ->
+                cardLayout.show(mainPanel, "Matches")
         );
 
         add(mainPanel);

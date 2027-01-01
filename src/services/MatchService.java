@@ -1,3 +1,4 @@
+
 package services;
 
 import models.Match;
@@ -23,5 +24,9 @@ public class MatchService {
 
     public int getTotalMatches() {
         return matches.size();
+    }
+
+    public boolean removeMatch(Match selectedMatch) {
+        return matches.remove(selectedMatch);
     }
 }
