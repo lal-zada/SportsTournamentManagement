@@ -48,11 +48,13 @@ public class MainFrame extends JFrame {
         dashboardPanel.add(heading, BorderLayout.NORTH);
         dashboardPanel.add(menuPanel, BorderLayout.CENTER);
 
+        // Create shared services
         TeamService teamService = new TeamService();
         PlayerService playerService = new PlayerService();
         TournamentService tournamentService = new TournamentService();
         MatchService matchService = new MatchService();
 
+        // Create management panels
         TeamPanel teamPanel = new TeamPanel(
                 teamService,
                 () -> cardLayout.show(mainPanel, "Dashboard")
@@ -75,12 +77,22 @@ public class MainFrame extends JFrame {
                 () -> cardLayout.show(mainPanel, "Dashboard")
         );
 
+        // Create standings panel
+        StandingPanel standingPanel = new StandingPanel(
+                teamService,
+                matchService,
+                () -> cardLayout.show(mainPanel, "Dashboard")
+        );
+
+        // Add all panels to main panel
         mainPanel.add(dashboardPanel, "Dashboard");
         mainPanel.add(teamPanel, "Teams");
         mainPanel.add(playerPanel, "Players");
         mainPanel.add(tournamentPanel, "Tournaments");
         mainPanel.add(matchPanel, "Matches");
+        mainPanel.add(standingPanel, "Standings");
 
+        // Dashboard button actions
         teamButton.addActionListener(e ->
                 cardLayout.show(mainPanel, "Teams")
         );
@@ -97,8 +109,11 @@ public class MainFrame extends JFrame {
                 cardLayout.show(mainPanel, "Matches")
         );
 
-        add(mainPanel);
+        standingButton.addActionListener(e ->
+                cardLayout.show(mainPanel, "Standings")
+        );
 
+        add(mainPanel);
         setVisible(true);
     }
 }
